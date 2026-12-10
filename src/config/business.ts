@@ -240,7 +240,7 @@ export const BUSINESS: BusinessConfig = {
         role: 'Diretora de Sala & Escanção',
         bio: 'Especialista em castas costeiras portuguesas, gere a garrafeira de 140 referências e desenha as harmonizações sazonais em contacto direto com os produtores do Oeste.',
         image: {
-          src: 'https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=1000&q=85',
+          src: 'https://images.unsplash.com/photo-1698716206713-b2a8c7e50267?auto=format&fit=crop&crop=focalpoint&fp-x=0.62&fp-y=0.42&w=900&h=1200&q=85',
           alt: 'Escanção Inês Nogueira em retrato de serviço na sala',
         },
       },
