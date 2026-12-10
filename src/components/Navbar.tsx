@@ -125,14 +125,14 @@ export function Navbar({
               : 'navbar-solid navbar-capsule'
         }`}
       >
-        <div className="container-editorial flex h-16 lg:h-18 items-center justify-between gap-4">
+        <div className="container-editorial flex h-16 lg:h-18 items-center justify-between gap-2 sm:gap-4">
           <a
             href={withBase('/')}
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('/');
             }}
-            className="font-display text-2xl tracking-[-0.02em] text-[var(--limestone)] no-underline whitespace-nowrap"
+            className="font-display text-xl sm:text-2xl tracking-[-0.02em] text-[var(--limestone)] no-underline whitespace-nowrap shrink-0"
           >
             {BUSINESS.brand.name}
           </a>
@@ -182,8 +182,8 @@ export function Navbar({
             </button>
           </div>
 
-          <div className="flex lg:hidden items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line-light)] bg-[var(--slate)]/75 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-[var(--limestone)] whitespace-nowrap">
+          <div className="flex lg:hidden items-center gap-2 shrink-0">
+            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--line-light)] bg-[var(--slate)]/75 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-[var(--limestone)] whitespace-nowrap">
               <span
                 aria-hidden="true"
                 className="status-pill-dot"
@@ -206,7 +206,7 @@ export function Navbar({
                   : BUSINESS.ui.menuToggleOpenLabel
               }
               onClick={() => setIsMobileNavOpen(!isMobileNavOpen)}
-              className="rounded-full border border-[var(--line-light)] px-3.5 py-1.5 text-[11px] uppercase tracking-[0.16em] text-[var(--limestone)] cursor-pointer"
+              className="rounded-full border border-[var(--line-light)] px-3 sm:px-3.5 py-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[var(--limestone)] whitespace-nowrap shrink-0 cursor-pointer"
             >
               {isMobileNavOpen
                 ? BUSINESS.ui.menuToggleCloseLabel
