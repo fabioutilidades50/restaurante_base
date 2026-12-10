@@ -1,6 +1,7 @@
 import { HeroAtelier } from '../components/HeroAtelier';
 import { MenuLookbook } from '../components/MenuLookbook';
 import { BUSINESS } from '../config/business';
+import { withBase } from '../hooks/useRouter';
 import type { BookingExperience, RoutePath } from '../types/business';
 import type { OpenStatus } from '../utils/hours';
 
@@ -218,7 +219,7 @@ export function HomePage({ openStatus, onNavigate, onOpenReserve }: HomePageProp
 
             <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-4 lg:items-end">
               <a
-                href="/carta"
+                href={withBase('/carta')}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/carta');

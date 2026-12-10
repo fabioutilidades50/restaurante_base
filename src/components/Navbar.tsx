@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { BUSINESS } from '../config/business';
+import { withBase } from '../hooks/useRouter';
 import type { RoutePath } from '../types/business';
 import type { OpenStatus } from '../utils/hours';
 
@@ -126,7 +127,7 @@ export function Navbar({
       >
         <div className="container-editorial flex h-16 lg:h-18 items-center justify-between gap-4">
           <a
-            href="/"
+            href={withBase('/')}
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('/');
@@ -143,7 +144,7 @@ export function Navbar({
             {BUSINESS.navigation.map((item) => (
               <a
                 key={item.route}
-                href={item.route}
+                href={withBase(item.route)}
                 aria-current={currentRoute === item.route ? 'page' : undefined}
                 onClick={(e) => {
                   e.preventDefault();
@@ -223,7 +224,7 @@ export function Navbar({
               {BUSINESS.navigation.map((item) => (
                 <a
                   key={item.route}
-                  href={item.route}
+                  href={withBase(item.route)}
                   aria-current={currentRoute === item.route ? 'page' : undefined}
                   onClick={(e) => {
                     e.preventDefault();

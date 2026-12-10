@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BUSINESS } from '../config/business';
 import { useConsent } from '../context/ConsentContext';
+import { withBase } from '../hooks/useRouter';
 import type { RoutePath } from '../types/business';
 
 interface CookieBannerProps {
@@ -127,7 +128,7 @@ export function CookieBanner({ onNavigate }: CookieBannerProps) {
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted-on-dark)]">
                 {BUSINESS.ui.cookieBannerBody}{' '}
                 <a
-                  href="/cookies"
+                  href={withBase('/cookies')}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/cookies');

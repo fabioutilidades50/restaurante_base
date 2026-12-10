@@ -12,8 +12,31 @@ const VALID_ROUTES = new Set<RoutePath>([
   '/litigios',
 ]);
 
-export function normalizePath(pathname: string): RoutePath {
-  const trimmed = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+export function getBasePrefix(baseUrl = import.meta.env.BASE_URL || '/'): string {
+  const cleaned = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
+  return cleaned === '' || cleaned === '/' ? '' : cleaned;
+}
+
+export function withBase(route: RoutePath, baseUrl = import.meta.env.BASE_URL || '/'): string {
+  const prefix = getBasePrefix(baseUrl);
+  if (!prefix) return route;
+  return route === '/' ? `${prefix}/` : `${prefix}${route}`;
+}
+
+export function normalizePath(
+  pathname: string,
+  baseUrl = import.meta.env.BASE_URL || '/',
+): RoutePath {
+  const prefix = getBasePrefix(baseUrl);
+  let relative = pathname || '/';
+
+  if (prefix && (relative === prefix || relative.startsWith(`${prefix}/`))) {
+    relative = relative.slice(prefix.length) || '/';
+  }
+
+  const trimmed =
+    relative.length > 1 && relative.endsWith('/') ? relative.slice(0, -1) : relative;
+
   if (VALID_ROUTES.has(trimmed as RoutePath)) {
     return trimmed as RoutePath;
   }
@@ -50,7 +73,8 @@ export function useRouter() {
   }, []);
 
   const navigate = useCallback((nextPath: RoutePath, hash?: string) => {
-    const targetUrl = hash ? `${nextPath}#${hash}` : nextPath;
+    const basePath = withBase(nextPath);
+    const targetUrl = hash ? `${basePath}#${hash}` : basePath;
     const currentFull = `${window.location.pathname}${window.location.hash}`;
 
     if (currentFull !== targetUrl) {

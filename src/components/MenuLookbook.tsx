@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BUSINESS } from '../config/business';
+import { withBase } from '../hooks/useRouter';
 import type { BookingExperience, ImageAsset, RoutePath } from '../types/business';
 
 interface MenuLookbookProps {
@@ -121,7 +122,7 @@ export function MenuLookbook({ onNavigate, onOpenReserve }: MenuLookbookProps) {
           </div>
 
           <a
-            href="/carta"
+            href={withBase('/carta')}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/carta');

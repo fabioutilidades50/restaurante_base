@@ -1,5 +1,6 @@
 import { BUSINESS } from '../config/business';
 import { useConsent } from '../context/ConsentContext';
+import { withBase } from '../hooks/useRouter';
 import type { LegalRoute, RoutePath } from '../types/business';
 
 interface LegalPageProps {
@@ -18,7 +19,7 @@ export function LegalPage({ route, onNavigate }: LegalPageProps) {
     >
       <div className="container-editorial max-w-[920px]">
         <a
-          href="/"
+          href={withBase('/')}
           onClick={(e) => {
             e.preventDefault();
             onNavigate('/');

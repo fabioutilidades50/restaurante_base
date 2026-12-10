@@ -1,5 +1,6 @@
 import { BUSINESS } from '../config/business';
 import { useConsent } from '../context/ConsentContext';
+import { withBase } from '../hooks/useRouter';
 import type { RoutePath } from '../types/business';
 
 interface FooterProps {
@@ -34,7 +35,7 @@ export function Footer({ onNavigate }: FooterProps) {
               {BUSINESS.navigation.map((item) => (
                 <li key={item.route}>
                   <a
-                    href={item.route}
+                    href={withBase(item.route)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(item.route);
@@ -84,7 +85,7 @@ export function Footer({ onNavigate }: FooterProps) {
               {BUSINESS.legalLinks.map((item) => (
                 <li key={item.route}>
                   <a
-                    href={item.route}
+                    href={withBase(item.route)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(item.route);
